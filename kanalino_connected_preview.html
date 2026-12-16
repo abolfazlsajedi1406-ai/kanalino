@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
+<title>بازار کانال | ایتا</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{
+  --bg:#f4f6fa;--surface:#fff;--ink:#172235;--muted:#7c8798;--line:#e8edf3;
+  --navy:#101827;--navy2:#18263a;--brand:#5969e8;--brand2:#7885ff;
+  --mint:#21b89a;--gold:#e5a93c;--danger:#e05d69;--shadow:0 12px 35px rgba(27,42,69,.08);
+  --r:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.app{max-width:1180px;margin:auto;min-height:100vh;padding-bottom:94px}
+.topbar{height:76px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;background:rgba(244,246,250,.88);backdrop-filter:blur(16px);position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(226,232,240,.7)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:18px;letter-spacing:-.4px}
+.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#7180ff,#4b59d8);display:grid;place-items:center;color:#fff;box-shadow:0 8px 18px #5969e844}
+.brand-mark svg{width:23px}
+.top-actions{display:flex;align-items:center;gap:10px}
+.icon-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:14px;background:#fff;color:#5d6879;display:grid;place-items:center;transition:.2s}
+.icon-btn:hover{transform:translateY(-2px);border-color:#cbd2ff;color:var(--brand)}
+.icon-btn svg{width:19px;height:19px}
+.avatar{width:40px;height:40px;border-radius:14px;background:#e8ebff;color:#5362dc;display:grid;place-items:center;font-weight:800}
+.hero{margin:24px 24px 0;padding:34px 38px 30px;border-radius:28px;background:radial-gradient(circle at 12% 0%,#344b77 0,transparent 33%),linear-gradient(115deg,#101827,#1d2c43 70%,#273b5d);color:white;position:relative;overflow:hidden;isolation:isolate;box-shadow:0 20px 45px rgba(16,24,39,.16)}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff13;border-radius:50%;z-index:-1}
+.hero:before{width:330px;height:330px;left:-75px;top:-190px}
+.hero:after{width:240px;height:240px;left:70px;bottom:-195px}
+.hero-content{max-width:600px;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#aebaff;font-size:12px;font-weight:700;background:#ffffff10;border:1px solid #ffffff18;padding:7px 12px;border-radius:30px}
+.live-dot{width:7px;height:7px;background:#42d7b2;border-radius:50%;box-shadow:0 0 0 5px #42d7b21b}
+.hero h1{font-size:clamp(25px,4vw,39px);line-height:1.55;margin:17px 0 8px;font-weight:900;letter-spacing:-1px}
+.hero p{margin:0;color:#c0cada;font-size:14px;line-height:2}
+.hero-search{margin-top:24px;background:#fff;border-radius:16px;padding:7px;display:flex;gap:8px;max-width:570px;box-shadow:0 10px 30px #0002}
+.search-field{flex:1;display:flex;align-items:center;gap:10px;padding:0 12px;color:#9aa4b4;min-width:0}
+.search-field svg{width:19px;flex:none}
+.search-field input{border:0;outline:0;width:100%;min-width:0;color:var(--ink);background:transparent;font-size:13px}
+.primary-btn{border:0;border-radius:12px;background:var(--brand);color:#fff;font-weight:800;padding:12px 20px;transition:.22s;box-shadow:0 7px 15px #5969e83b}
+.primary-btn:hover{background:#4655d4;transform:translateY(-2px);box-shadow:0 10px 20px #5969e84c}
+.hero-note{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;color:#b9c4d4;font-size:11px}
+.hero-note span{display:flex;align-items:center;gap:6px}
+.hero-note svg{width:14px;color:#53d3b2}
+.section{padding:27px 24px 0}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.section-title{font-size:17px;font-weight:900;margin:0;letter-spacing:-.3px}
+.section-sub{font-size:11px;color:var(--muted);margin-top:3px}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:11px}
+.cat{border:1px solid var(--line);background:#fff;border-radius:17px;padding:16px 10px;text-align:center;transition:.22s;position:relative;overflow:hidden}
+.cat:before{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--brand);transform:scaleX(0);transition:.22s}
+.cat:hover,.cat.active{transform:translateY(-4px);border-color:#cfd4ff;box-shadow:var(--shadow)}
+.cat.active:before,.cat:hover:before{transform:scaleX(1)}
+.cat-ico{width:43px;height:43px;margin:0 auto 9px;border-radius:14px;background:#f0f2ff;color:#5969e8;display:grid;place-items:center}
+.cat:nth-child(2) .cat-ico{background:#e8f8f4;color:#159d80}
+.cat:nth-child(3) .cat-ico{background:#fff5e6;color:#ce9130}
+.cat:nth-child(4) .cat-ico{background:#f2edff;color:#8a65cf}
+.cat:nth-child(5) .cat-ico{background:#eaf3ff;color:#4384d5}
+.cat:nth-child(6) .cat-ico{background:#fff0f1;color:#d76a75}
+.cat-ico svg{width:21px;height:21px}
+.cat b{display:block;font-size:12px}
+.cat small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.filter{border:1px solid var(--line);background:#fff;color:#687487;border-radius:11px;padding:8px 12px;font-size:11px;transition:.2s}
+.filter.active,.filter:hover{background:#eef0ff;border-color:#d9ddff;color:#5362dc}
+.sort{margin-right:auto;display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px}
+.sort select{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px;color:#4f5b6d;outline:0}
+.listings{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.listing{background:#fff;border:1px solid var(--line);border-radius:19px;overflow:hidden;transition:.25s;animation:rise .55s both;position:relative}
+.listing:hover{transform:translateY(-5px);box-shadow:0 16px 35px rgba(27,42,69,.1);border-color:#d8def1}
+.listing-cover{height:130px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(135deg,#dce5ff,#aebfff)}
+.listing-cover:before,.listing-cover:after{content:"";position:absolute;border:1px solid #ffffff70;border-radius:50%}
+.listing-cover:before{width:180px;height:180px;right:-28px;top:-100px}
+.listing-cover:after{width:130px;height:130px;left:-35px;bottom:-95px}
+.cover-logo{width:66px;height:66px;border-radius:22px;background:#fff;color:#5969e8;display:grid;place-items:center;box-shadow:0 10px 22px #334a7b24;position:relative;z-index:1}
+.cover-logo svg{width:31px;height:31px}
+.cover-2{background:linear-gradient(135deg,#d4f2e9,#8edbc5)}.cover-2 .cover-logo{color:#159d80}
+.cover-3{background:linear-gradient(135deg,#ffeacb,#f2c77f)}.cover-3 .cover-logo{color:#b77c22}
+.cover-4{background:linear-gradient(135deg,#eadfff,#c8b3f2)}.cover-4 .cover-logo{color:#865bc4}
+.cover-5{background:linear-gradient(135deg,#d9edff,#9fc9f0)}.cover-5 .cover-logo{color:#3f83c7}
+.cover-6{background:linear-gradient(135deg,#ffe0e4,#f3aeb9)}.cover-6 .cover-logo{color:#ce6878}
+.listing-tag{position:absolute;top:12px;right:12px;border-radius:8px;padding:5px 9px;background:#ffffffdf;color:#4b5a70;font-size:10px;font-weight:700;z-index:2}
+.favorite{position:absolute;top:10px;left:10px;width:33px;height:33px;border:0;border-radius:11px;background:#ffffffdf;color:#718096;display:grid;place-items:center;z-index:2;transition:.2s}
+.favorite svg{width:17px}.favorite.liked{color:#e35d75;background:#fff0f3}
+.listing-body{padding:15px}
+.listing-title{font-weight:900;font-size:14px;margin:0 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.handle{font-size:11px;color:#8994a4;direction:ltr;text-align:right}
+.listing-stats{display:flex;gap:13px;margin:13px 0;color:#718096;font-size:10px}
+.listing-stats span{display:flex;align-items:center;gap:5px}
+.listing-stats svg{width:14px;height:14px;color:#929db0}
+.listing-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f0f2f6;padding-top:12px}
+.price{font-weight:900;color:#202e43;font-size:15px}.price small{font-size:10px;color:#8792a3;font-weight:500}
+.details-btn{border:0;background:#f0f2ff;color:#5867df;border-radius:10px;padding:8px 12px;font-size:10px;font-weight:800;transition:.2s}
+.details-btn:hover{background:#5969e8;color:#fff}
+.verified{display:inline-flex;align-items:center;gap:4px;color:#169c7f;font-size:10px;margin-top:7px}
+.verified svg{width:13px}
+.empty{grid-column:1/-1;text-align:center;padding:45px 15px;background:#fff;border:1px dashed #dce2ed;border-radius:18px;color:var(--muted)}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#ffffffed;backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:9px max(16px,calc((100vw - 600px)/2)) calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:space-around}
+.nav-item{border:0;background:none;color:#98a2b1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;min-width:54px;transition:.2s}
+.nav-item svg{width:20px;height:20px;stroke-width:1.8}
+.nav-item.active{color:var(--brand);font-weight:800}
+.nav-item.active svg{filter:drop-shadow(0 3px 4px #5969e844)}
+.fab{position:fixed;bottom:82px;left:20px;z-index:25;width:54px;height:54px;border:0;border-radius:18px;background:linear-gradient(140deg,#7180ff,#4e5cdb);color:#fff;box-shadow:0 10px 24px #5969e85c;display:grid;place-items:center;transition:.22s}
+.fab:hover{transform:translateY(-4px) rotate(4deg)}
+.fab svg{width:23px}
+.overlay{position:fixed;inset:0;background:#10182780;backdrop-filter:blur(5px);z-index:60;display:none;align-items:flex-end;justify-content:center;padding:15px}
+.overlay.show{display:flex;animation:fade .2s}
+.modal{background:#fff;width:min(100%,520px);border-radius:25px 25px 18px 18px;padding:23px;max-height:88vh;overflow:auto;animation:slide .28s cubic-bezier(.2,.8,.2,1);box-shadow:0 25px 70px #0b14274d}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.modal h3{margin:0;font-size:17px}
+.close{border:0;background:#f1f3f7;color:#697589;width:34px;height:34px;border-radius:11px;display:grid;place-items:center}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:13px}
+.field.full{grid-column:1/-1}
+.field label{font-size:11px;color:#657185;font-weight:700}
+.field input,.field select{height:45px;border:1px solid #e4e9f0;border-radius:12px;padding:0 12px;outline:0;color:var(--ink);background:#fff;font-size:12px;transition:.2s}
+.field input:focus,.field select:focus{border-color:#9ca6ff;box-shadow:0 0 0 3px #5969e815}
+.form-hint{font-size:10px;color:#8b96a6;line-height:1.8;margin:2px 0 15px}
+.submit{width:100%;height:47px}
+.toast{position:fixed;bottom:95px;left:50%;transform:translate(-50%,20px);background:#18263a;color:white;padding:11px 17px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:90;white-space:nowrap;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.detail-price{font-size:22px;font-weight:900;margin:10px 0}
+.detail-info{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}
+.detail-info div{background:#f5f7fb;padding:12px;border-radius:12px;font-size:11px;color:#788497}
+.detail-info b{display:block;color:#27364d;font-size:13px;margin-top:4px}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes slide{from{transform:translateY(35px);opacity:.5}to{transform:translateY(0);opacity:1}}
+@media(min-width:760px){.bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:420px;border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0}.fab{left:calc(50% - 560px)}}
+@media(max-width:700px){.topbar{height:64px;padding:0 17px}.hero{margin:14px 14px 0;padding:25px 21px 23px;border-radius:23px}.section{padding:23px 15px 0}.categories{grid-template-columns:repeat(3,1fr);gap:8px}.cat{padding:13px 6px}.listings{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.listing-cover{height:108px}.listing-body{padding:12px}.listing-title{font-size:12px}.listing-stats{gap:8px;font-size:9px}.listing-bottom{gap:4px}.price{font-size:12px}.details-btn{padding:7px 9px}.sort{width:100%;margin-right:0}.hero-note{gap:10px}.hero h1{font-size:27px}}
+@media(max-width:380px){.listings{grid-template-columns:1fr}.listing{display:grid;grid-template-columns:105px 1fr}.listing-cover{height:100%;min-height:145px}.listing-body{padding:12px}.hero-search{gap:4px}.primary-btn{padding:11px 13px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <a class="brand" href="#" aria-label="بازار کانال">
+    <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="m4.5 7.8 7.5 4.4 7.5-4.4M12 12.2V21"/></svg></span>
+    <span>بازار کانال</span>
+  </a>
+  <div class="top-actions">
+    <button class="icon-btn" aria-label="اعلان‌ها" onclick="toast('فعلاً اعلان جدیدی ندارید')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></button>
+    <div class="avatar">ک</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="eyebrow"><i class="live-dot"></i> بازار تخصصی کانال‌های ایتا</span>
+    <h1>کانال مناسب کسب‌وکارت رو پیدا کن</h1>
+    <p>آگهی‌های خرید و فروش کانال ایتا، یک‌جا و شفاف.</p>
+    <div class="hero-search">
+      <div class="search-field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="searchInput" type="search" placeholder="نام یا موضوع کانال را جستجو کن..." oninput="renderListings()">
+      </div>
+      <button class="primary-btn" onclick="document.getElementById('listings').scrollIntoView({behavior:'smooth'})">جستجو</button>
+    </div>
+    <div class="hero-note">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> آگهی پس از بررسی منتشر می‌شود</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> محیط ساده و سریع</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><div><h2 class="section-title">دسته‌بندی‌ها</h2><div class="section-sub">موضوع موردنظرت رو انتخاب کن</div></div><button class="primary-btn" type="button" onclick="openBuyModal()">درخواست خرید</button></div>
+  <div class="categories" id="categories">
+    <button class="cat active" data-cat="همه" onclick="setCategory('همه',this)"><span class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><b>همه</b><small>همه آگهی‌ها</small></button>
+    <button class="cat" data-cat="سرگرمی" onclick="setCategory('سرگرمی',this)"><span class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v12H8l-4 3z"/><path d="M8 9h8M8 13h5"/></svg></span><b>سرگرمی</b><small>محتوای عمومی</small></button>
+    <button class="cat" data-cat="آموزشی" onclick="setCategory('آموزشی',this)"><span class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 9 9-5 9 5-9 5z"/><path d="M7 11v5c3 3 7 3 10 0v-5M21 9v6"/></svg></span><b>آموزشی</b><small>یادگیری و مهارت</small></button>
+    <button class="cat" data-cat="خبری" onclick="setCategory('خبری',this)"><span class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v15H4z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg></span><b>خبری</b><small>خبر و رسانه</small></button>
+    <button class="cat" data-cat="فروشگاهی" onclick="setCategory('فروشگاهی',this)"><span class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h16l-1 12H5z"/><path d="M9 8a3 3 0 0 1 6 0M4 12h16"/></svg></span><b>فروشگاهی</b><small>کسب‌وکار و فروش</small></button>
+    <button class="cat" data-cat="مذهبی" onclick="setCategory('مذهبی',this)"><span class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M5 8h14M7 8v11h10V8"/></svg></span><b>مذهبی</b><small>فرهنگی و مذهبی</small></button>
+  </div>
+</section>
+
+<section class="section" id="listings">
+  <div class="section-head"><div><h2 class="section-title">آگهی‌های تازه</h2><div class="section-sub" id="resultCount">کانال‌های ثبت‌شده در بازار</div></div></div>
+  <div class="filters">
+    <button class="filter active" onclick="setQuick('همه',this)">همه</button>
+    <button class="filter" onclick="setQuick('ارزان',this)">قیمت مناسب</button>
+    <button class="filter" onclick="setQuick('اعضا',this)">اعضای بیشتر</button>
+    <div class="sort"><span>مرتب‌سازی</span><select id="sortSelect" onchange="renderListings()"><option value="new">جدیدترین</option><option value="cheap">ارزان‌ترین</option><option value="members">بیشترین اعضا</option></select></div>
+  </div>
+  <div style="height:14px"></div>
+  <div class="listings" id="listingGrid"></div>
+</section>
+</div>
+
+<button class="fab" onclick="openModal()" aria-label="ثبت آگهی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="navTo('home',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>خانه</button>
+  <button class="nav-item" onclick="navTo('listings',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>جستجو</button>
+  <button class="nav-item" onclick="openModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>ثبت آگهی</button>
+  <button class="nav-item" onclick="toast('برای نمایش آگهی‌های شما، ابتدا اتصال حساب کاربری فعال می‌شود')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>حساب من</button>
+</nav>
+
+<div class="overlay" id="adOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-head"><h3>ثبت آگهی فروش کانال</h3><button class="close" onclick="closeModal()" aria-label="بستن"><svg width="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 6-12 12M6 6l12 12"/></svg></button></div>
+    <form id="adForm" onsubmit="submitAd(event)">
+      <div class="form-grid">
+        <div class="field full"><label>نام کانال</label><input required name="title" maxlength="60" placeholder="مثلاً دنیای آموزش"></div>
+        <div class="field"><label>آیدی یا راه ارتباطی</label><input required name="handle" maxlength="100" placeholder="@channel"></div>
+        <div class="field"><label>دسته‌بندی</label><select name="category"><option>سرگرمی</option><option>آموزشی</option><option>خبری</option><option>فروشگاهی</option><option>مذهبی</option><option>سایر</option></select></div>
+        <div class="field"><label>تعداد اعضا</label><input required name="members" type="number" min="0" placeholder="مثلاً 12000"></div>
+        <div class="field"><label>قیمت (تومان)</label><input required name="price" type="number" min="0" placeholder="مثلاً 5000000"></div>
+        <div class="field full"><label>توضیحات آگهی</label><input name="description" maxlength="1200" placeholder="توضیحات تکمیلی کانال"></div>
+      </div>
+      <p class="form-hint">آگهی پس از بررسی مدیر منتشر می‌شود. برای ثبت درخواست باید برنامک را از داخل ایتا باز کرده باشی.</p>
+      <button class="primary-btn submit" type="submit">ارسال برای بررسی</button>
+    </form>
+  </div>
+</div>
+
+
+<div class="overlay" id="buyOverlay" onclick="if(event.target===this)closeBuyModal()">
+  <div class="modal">
+    <div class="modal-head"><h3>ثبت درخواست خرید کانال</h3><button class="close" onclick="closeBuyModal()" aria-label="بستن">×</button></div>
+    <form id="buyForm" onsubmit="submitBuy(event)">
+      <div class="form-grid">
+        <div class="field full"><label>موضوع یا نام کانال موردنظر</label><input required name="title" maxlength="120" placeholder="مثلاً کانال آموزشی"></div>
+        <div class="field full"><label>توضیحات و شرایط موردنظر</label><input name="description" maxlength="1200" placeholder="موضوع، تعداد اعضا و شرایط خرید"></div>
+        <div class="field"><label>بودجه (تومان)</label><input name="price" type="number" min="0" placeholder="حداکثر بودجه"></div>
+        <div class="field"><label>راه ارتباطی در ایتا</label><input required name="contact" maxlength="100" placeholder="@username"></div>
+      </div>
+      <p class="form-hint">درخواست برای بررسی مدیر ارسال می‌شود. برای ثبت، برنامک را از داخل ایتا باز کن.</p>
+      <button class="primary-btn submit" type="submit">ارسال درخواست خرید</button>
+    </form>
+  </div>
+</div>
+
+<div class="overlay" id="detailOverlay" onclick="if(event.target===this)closeDetail()">
+  <div class="modal" id="detailContent"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const API_BASE = ""; // صفحه وقتی از Flask ارائه شود، API هم‌مبدأ است.
+const icons={
+ channel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="m4.5 7.8 7.5 4.4 7.5-4.4M12 12.2V21"/></svg>',
+ users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+ heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>'
+};
+let ads=[], category='همه', quick='همه', liked=new Set();
+
+const fmt=n=>Number(n||0).toLocaleString('fa-IR');
+function getInitData(){
+ const app=window.Eitaa?.WebApp;
+ return app?.initData || "";
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function parseListing(row){
+ const desc=String(row.description||'');
+ const cat=(desc.match(/دسته‌بندی:\s*([^\n]+)/)||[])[1]||'سایر';
+ const members=Number((desc.match(/تعداد اعضا:\s*([\d,]+)/)||[])[1]?.replace(/,/g,''))||0;
+ const cleanDesc=desc.replace(/دسته‌بندی:\s*[^\n]*\n?/,'').replace(/تعداد اعضا:\s*[^\n]*\n?/,'').trim();
+ return {id:row.id,title:row.title,handle:row.contact||'',category:cat,members,price:Number(row.price)||0,description:cleanDesc,color:(Number(row.id)%6)+1,verified:true};
+}
+async function loadListings(){
+ const grid=document.getElementById('listingGrid');
+ grid.innerHTML='<div class="empty">در حال دریافت آگهی‌ها...</div>';
+ try{
+  const response=await fetch(`${API_BASE}/api/listings`,{headers:{'Accept':'application/json'}});
+  if(!response.ok) throw new Error('دریافت آگهی‌ها ناموفق بود');
+  const data=await response.json();
+  ads=Array.isArray(data)?data.map(parseListing):[];
+  renderListings();
+ }catch(err){
+  ads=[];
+  grid.innerHTML='<div class="empty">ارتباط با سرور برقرار نشد. لطفاً بعداً دوباره تلاش کن.</div>';
+  document.getElementById('resultCount').textContent='خطا در دریافت اطلاعات';
+ }
+}
+function renderListings(){
+ const q=(document.getElementById('searchInput').value||'').trim().toLowerCase();
+ let rows=ads.filter(a=>(category==='همه'||a.category===category)&&(!q||(a.title+' '+a.handle+' '+a.category+' '+a.description).toLowerCase().includes(q)));
+ if(quick==='ارزان')rows.sort((a,b)=>a.price-b.price);
+ if(quick==='اعضا')rows.sort((a,b)=>b.members-a.members);
+ const sort=document.getElementById('sortSelect').value;
+ if(sort==='cheap')rows.sort((a,b)=>a.price-b.price);
+ if(sort==='members')rows.sort((a,b)=>b.members-a.members);
+ if(sort==='new')rows.sort((a,b)=>b.id-a.id);
+ document.getElementById('resultCount').textContent=fmt(rows.length)+' آگهی تأییدشده';
+ const grid=document.getElementById('listingGrid');
+ if(!rows.length){grid.innerHTML='<div class="empty">فعلاً آگهی تأییدشده‌ای وجود ندارد.</div>';return}
+ grid.innerHTML=rows.map((a,i)=>`<article class="listing" style="animation-delay:${i*.055}s">
+  <div class="listing-cover cover-${a.color||1}">
+   <span class="listing-tag">${esc(a.category)}</span>
+   <button class="favorite ${liked.has(a.id)?'liked':''}" onclick="toggleLike(${Number(a.id)},this)" aria-label="علاقه‌مندی">${icons.heart}</button>
+   <div class="cover-logo">${icons.channel}</div>
+  </div>
+  <div class="listing-body">
+   <h3 class="listing-title">${esc(a.title)}</h3><div class="handle">${esc(a.handle)}</div>
+   ${a.verified?`<div class="verified">${icons.check} تأییدشده توسط مدیر</div>`:''}
+   <div class="listing-stats"><span>${icons.users}${fmt(a.members)} عضو</span><span>${icons.channel}${esc(a.category)}</span></div>
+   <div class="listing-bottom"><div class="price">${fmt(a.price)} <small>تومان</small></div><button class="details-btn" onclick="showDetail(${Number(a.id)})">جزئیات آگهی</button></div>
+  </div></article>`).join('');
+}
+function setCategory(c,el){category=c;document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('active',x===el));renderListings()}
+function setQuick(q,el){quick=q;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===el));renderListings()}
+function toggleLike(id,el){liked.has(id)?liked.delete(id):liked.add(id);el.classList.toggle('liked',liked.has(id));toast(liked.has(id)?'به علاقه‌مندی‌ها اضافه شد':'از علاقه‌مندی‌ها حذف شد')}
+function openModal(){document.getElementById('adOverlay').classList.add('show')}
+function closeModal(){document.getElementById('adOverlay').classList.remove('show')}
+function openBuyModal(prefill=''){document.getElementById('buyOverlay').classList.add('show');if(prefill)document.querySelector('#buyForm [name="title"]').value='خرید کانال: '+prefill}
+function closeBuyModal(){document.getElementById('buyOverlay').classList.remove('show')}
+async function postRequest(payload){
+ const initData=getInitData();
+ if(!initData) throw new Error('برای ثبت درخواست، برنامک را از داخل ایتا باز کن.');
+ const response=await fetch(`${API_BASE}/api/requests`,{
+  method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+  body:JSON.stringify({...payload,initData})
+ });
+ const result=await response.json().catch(()=>({}));
+ if(!response.ok) throw new Error(result.error||result.message||'ثبت درخواست انجام نشد');
+ return result;
+}
+async function submitAd(e){
+ e.preventDefault();
+ const f=Object.fromEntries(new FormData(e.target).entries());
+ const description=[
+  `دسته‌بندی: ${f.category}`,
+  `تعداد اعضا: ${f.members}`,
+  f.description||''
+ ].filter(Boolean).join('\n');
+ const btn=e.submitter;btn.disabled=true;btn.textContent='در حال ارسال...';
+ try{
+  await postRequest({type:'sell',title:f.title,description,price:f.price,contact:f.handle});
+  e.target.reset();closeModal();toast('درخواست فروش برای بررسی مدیر ارسال شد.');await loadListings();
+ }catch(err){toast(err.message)}
+ finally{btn.disabled=false;btn.textContent='ارسال برای بررسی'}
+}
+async function submitBuy(e){
+ e.preventDefault();
+ const f=Object.fromEntries(new FormData(e.target).entries());
+ const btn=e.submitter;btn.disabled=true;btn.textContent='در حال ارسال...';
+ try{
+  await postRequest({type:'buy',title:f.title,description:f.description||'',price:f.price||'0',contact:f.contact});
+  e.target.reset();closeBuyModal();toast('درخواست خرید با موفقیت ارسال شد.');
+ }catch(err){toast(err.message)}
+ finally{btn.disabled=false;btn.textContent='ارسال درخواست خرید'}
+}
+function showDetail(id){
+ const a=ads.find(x=>x.id===id);if(!a)return;
+ document.getElementById('detailContent').innerHTML=`<div class="modal-head"><h3>جزئیات آگهی</h3><button class="close" onclick="closeDetail()">×</button></div><div style="display:flex;align-items:center;gap:13px"><div class="cover-logo" style="background:#eef0ff">${icons.channel}</div><div><b>${esc(a.title)}</b><div class="handle">${esc(a.handle)}</div></div></div><div class="detail-price">${fmt(a.price)} <small style="font-size:11px;color:#8994a4">تومان</small></div><div class="detail-info"><div>دسته‌بندی<b>${esc(a.category)}</b></div><div>تعداد اعضا<b>${fmt(a.members)} نفر</b></div><div>وضعیت آگهی<b>تأییدشده</b></div><div>شناسه آگهی<b>#${fmt(a.id)}</b></div></div><p class="form-hint">${esc(a.description||'')}</p><button class="primary-btn submit" onclick="closeDetail();openBuyModal('${esc(a.title).replace(/'/g,'&#39;')}')">درخواست خرید این کانال</button>`;
+ document.getElementById('detailOverlay').classList.add('show');
+}
+function closeDetail(){document.getElementById('detailOverlay').classList.remove('show')}
+let toastTimer;
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3200)}
+function navTo(id,el){document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x===el));if(id==='home')window.scrollTo({top:0,behavior:'smooth'});else if(id==='listings')document.getElementById(id).scrollIntoView({behavior:'smooth'});else if(id==='buy')openBuyModal()}
+document.querySelectorAll('.nav-item').forEach(el=>{if(el.textContent.includes('ثبت آگهی'))el.onclick=openModal; if(el.textContent.includes('حساب من'))el.onclick=()=>toast('بخش حساب کاربری در مرحله بعدی فعال می‌شود')});
+loadListings();
+</script>
+</body>
+</html>
