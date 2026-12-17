@@ -136,6 +136,65 @@ a{color:inherit;text-decoration:none}
 @media(max-width:700px){.topbar{height:64px;padding:0 17px}.hero{margin:14px 14px 0;padding:25px 21px 23px;border-radius:23px}.section{padding:23px 15px 0}.categories{grid-template-columns:repeat(3,1fr);gap:8px}.cat{padding:13px 6px}.listings{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.listing-cover{height:108px}.listing-body{padding:12px}.listing-title{font-size:12px}.listing-stats{gap:8px;font-size:9px}.listing-bottom{gap:4px}.price{font-size:12px}.details-btn{padding:7px 9px}.sort{width:100%;margin-right:0}.hero-note{gap:10px}.hero h1{font-size:27px}}
 @media(max-width:380px){.listings{grid-template-columns:1fr}.listing{display:grid;grid-template-columns:105px 1fr}.listing-cover{height:100%;min-height:145px}.listing-body{padding:12px}.hero-search{gap:4px}.primary-btn{padding:11px 13px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Kanalino compact home redesign */
+.home-slider{margin:18px 24px 0;position:relative}
+.slides{position:relative;overflow:hidden;border-radius:25px;min-height:230px;box-shadow:0 16px 38px #24365a20}
+.slide{display:none;position:relative;min-height:230px;padding:30px 34px;color:#fff;overflow:hidden;align-items:center;justify-content:space-between}
+.slide.active{display:flex;animation:slideFade .45s ease}
+.slide-one{background:radial-gradient(circle at 15% 10%,#6678dc,transparent 45%),linear-gradient(115deg,#18243d,#354c82)}
+.slide-two{background:radial-gradient(circle at 15% 10%,#40a88f,transparent 45%),linear-gradient(115deg,#123c43,#176c68)}
+.slide-three{background:radial-gradient(circle at 15% 10%,#bd8bdf,transparent 45%),linear-gradient(115deg,#3b285d,#7251a1)}
+.slide-copy{position:relative;z-index:2;max-width:65%}
+.slide-label{display:inline-block;background:#ffffff20;border:1px solid #ffffff35;padding:6px 12px;border-radius:30px;font-size:10px;font-weight:800}
+.slide h1{font-size:clamp(19px,3vw,30px);line-height:1.7;margin:12px 0 5px;font-weight:900}
+.slide p{font-size:12px;line-height:2;color:#ffffffd9;margin:0 0 13px}
+.slide-action{border:0;border-radius:10px;background:#fff;color:#344a83;font-size:11px;font-weight:900;padding:10px 17px}
+.slide-art{width:30%;max-width:240px;min-width:120px;height:auto;position:relative;z-index:1}
+.slider-controls{position:absolute;bottom:15px;left:20px;display:flex;align-items:center;gap:10px;z-index:3}
+.slider-arrow{width:27px;height:27px;border:1px solid #ffffff55;background:#ffffff20;color:#fff;border-radius:9px;font-size:20px;line-height:1}
+.slider-dots{display:flex;gap:6px;align-items:center}
+.slider-dot{width:7px;height:7px;border:0;border-radius:10px;background:#ffffff75;padding:0}
+.slider-dot.active{width:20px;background:#fff}
+.slider-search{margin:-1px auto 0;position:relative;z-index:4;width:min(570px,calc(100% - 34px));background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px;display:flex;gap:8px;box-shadow:0 9px 24px #26395a12}
+.slider-search .search-field{padding:0 10px}
+.slider-search .primary-btn{padding:9px 17px}
+@keyframes slideFade{from{opacity:.5;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+.categories{display:flex;flex-wrap:wrap;gap:8px}
+.cat{display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:12px;min-height:44px}
+.cat:before{display:none}
+.cat:hover,.cat.active{transform:translateY(-1px);box-shadow:0 5px 14px #26395a12}
+.cat-ico{width:29px;height:29px;min-width:29px;margin:0;border-radius:9px}
+.cat-ico svg{width:16px;height:16px}
+.cat b{font-size:11px;white-space:nowrap}
+.cat small{display:none}
+.categories:not(.expanded) .cat:nth-child(n+6){display:none}
+.more-categories{margin-top:10px;border:0;background:#eef0ff;color:#5969e8;border-radius:10px;padding:8px 13px;font:700 11px Vazirmatn,Tahoma,sans-serif}
+.more-categories span{display:inline-block;margin-right:5px;transition:transform .2s}
+.categories.expanded+.more-categories span{transform:rotate(180deg)}
+@media(max-width:700px){
+ .home-slider{margin:12px 14px 0}
+ .slides,.slide{min-height:205px}
+ .slide{padding:22px 18px 35px}
+ .slide-copy{max-width:68%}
+ .slide h1{font-size:19px}
+ .slide p{font-size:10px}
+ .slide-art{width:30%;min-width:95px}
+ .slider-controls{bottom:10px;left:12px}
+ .slider-search{width:calc(100% - 20px)}
+ .section{padding-top:19px}
+ .categories{gap:7px}
+ .cat{padding:6px 9px;min-height:39px}
+ .cat-ico{width:25px;height:25px;min-width:25px}
+ .cat b{font-size:10px}
+}
+@media(max-width:380px){
+ .slide{padding-right:14px;padding-left:14px}
+ .slide h1{font-size:17px}
+ .slide-art{min-width:82px}
+ .slider-search .primary-btn{padding:9px 11px}
+}
+
 </style>
 </head>
 <body>
@@ -151,24 +210,82 @@ a{color:inherit;text-decoration:none}
   </div>
 </header>
 
-<section class="hero">
-  <div class="hero-content">
-    <span class="eyebrow"><i class="live-dot"></i> بازار تخصصی کانال‌های ایتا</span>
-    <h1>کانال مناسب کسب‌وکارت رو پیدا کن</h1>
-    <p>آگهی‌های خرید و فروش کانال ایتا، یک‌جا و شفاف.</p>
-    <div class="hero-search">
-      <div class="search-field">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-        <input id="searchInput" type="search" placeholder="نام یا موضوع کانال را جستجو کن..." oninput="renderListings()">
+
+<section class="home-slider" id="homeSlider">
+  <div class="slides">
+    <article class="slide slide-one active">
+      <div class="slide-copy">
+        <span class="slide-label">بازار تخصصی ایتا</span>
+        <h1>کانال مناسب کسب‌وکارت رو پیدا کن</h1>
+        <p>خرید و فروش کانال‌های ایتا، ساده و مطمئن.</p>
+        <button class="slide-action" onclick="document.getElementById('listings').scrollIntoView({behavior:'smooth'})">مشاهده آگهی‌ها</button>
       </div>
-      <button class="primary-btn" onclick="document.getElementById('listings').scrollIntoView({behavior:'smooth'})">جستجو</button>
+      <svg class="slide-art" viewBox="0 0 260 190" aria-hidden="true">
+        <circle cx="130" cy="94" r="77" fill="#ffffff" opacity=".10"/>
+        <circle cx="130" cy="94" r="57" fill="#ffffff" opacity=".10"/>
+        <rect x="83" y="34" width="94" height="126" rx="20" fill="#fff" opacity=".95"/>
+        <rect x="95" y="49" width="70" height="11" rx="5" fill="#7885ff"/>
+        <rect x="95" y="69" width="70" height="43" rx="10" fill="#e9edff"/>
+        <circle cx="130" cy="90" r="12" fill="#5969e8"/>
+        <path d="M111 126h38M111 137h25" stroke="#9ba8c9" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="190" cy="48" r="19" fill="#42d7b2"/>
+        <path d="m181 48 6 6 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </article>
+
+    <article class="slide slide-two">
+      <div class="slide-copy">
+        <span class="slide-label">فرصت‌های تازه</span>
+        <h1>کانال خودت رو به بازار معرفی کن</h1>
+        <p>آگهی ثبت کن؛ پس از بررسی در کانالینو نمایش داده می‌شود.</p>
+        <button class="slide-action" onclick="openModal()">ثبت آگهی</button>
+      </div>
+      <svg class="slide-art" viewBox="0 0 260 190" aria-hidden="true">
+        <circle cx="130" cy="95" r="76" fill="#ffffff" opacity=".12"/>
+        <path d="M69 119 181 49l-22 104-34-29-24 18 5-31z" fill="#fff" opacity=".95"/>
+        <path d="m106 111 53-48-36 61" fill="none" stroke="#48b99e" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="191" cy="130" r="20" fill="#ffc86a"/>
+        <path d="M191 118v24M179 130h24" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </article>
+
+    <article class="slide slide-three">
+      <div class="slide-copy">
+        <span class="slide-label">انتخاب هوشمندانه</span>
+        <h1>موضوع دلخواهت رو سریع پیدا کن</h1>
+        <p>از دسته‌بندی‌ها استفاده کن و آگهی‌ها رو مقایسه کن.</p>
+        <button class="slide-action" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">دیدن دسته‌بندی‌ها</button>
+      </div>
+      <svg class="slide-art" viewBox="0 0 260 190" aria-hidden="true">
+        <circle cx="130" cy="95" r="76" fill="#ffffff" opacity=".12"/>
+        <rect x="65" y="45" width="58" height="58" rx="17" fill="#fff" opacity=".95"/>
+        <rect x="137" y="45" width="58" height="58" rx="17" fill="#fff" opacity=".78"/>
+        <rect x="65" y="117" width="58" height="42" rx="14" fill="#fff" opacity=".78"/>
+        <rect x="137" y="117" width="58" height="42" rx="14" fill="#fff" opacity=".95"/>
+        <path d="M94 64v20M84 74h20M166 64v20M156 74h20" stroke="#6574e8" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="94" cy="138" r="9" fill="#21b89a"/>
+        <path d="M156 139h20" stroke="#e5a93c" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+    </article>
+  </div>
+  <div class="slider-controls">
+    <button type="button" class="slider-arrow" onclick="changeSlide(-1)" aria-label="اسلاید قبلی">‹</button>
+    <div class="slider-dots">
+      <button class="slider-dot active" onclick="goSlide(0)" aria-label="اسلاید ۱"></button>
+      <button class="slider-dot" onclick="goSlide(1)" aria-label="اسلاید ۲"></button>
+      <button class="slider-dot" onclick="goSlide(2)" aria-label="اسلاید ۳"></button>
     </div>
-    <div class="hero-note">
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> آگهی پس از بررسی منتشر می‌شود</span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> محیط ساده و سریع</span>
+    <button type="button" class="slider-arrow" onclick="changeSlide(1)" aria-label="اسلاید بعدی">›</button>
+  </div>
+  <div class="slider-search">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="searchInput" type="search" placeholder="نام یا موضوع کانال را جستجو کن..." oninput="renderListings()">
     </div>
+    <button class="primary-btn" onclick="document.getElementById('listings').scrollIntoView({behavior:'smooth'})">جستجو</button>
   </div>
 </section>
+
 
 <section class="section">
   <div class="section-head"><div><h2 class="section-title">دسته‌بندی‌ها</h2><div class="section-sub">موضوع موردنظرت رو انتخاب کن</div></div><button class="primary-btn" type="button" onclick="openBuyModal()">درخواست خرید</button></div>
@@ -189,6 +306,8 @@ a{color:inherit;text-decoration:none}
     <button class="cat" data-cat="خدمات و کسب‌وکار" onclick="setCategory('خدمات و کسب‌وکار',this)"><span class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/></svg></span><b>خدمات و کسب‌وکار</b><small>خدمات و مشاغل</small></button>
     <button class="cat" data-cat="سایر" onclick="setCategory('سایر',this)"><span class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/></svg></span><b>سایر</b><small>موضوعات دیگر</small></button>
   </div>
+  <button class="more-categories" id="moreCategories" type="button" onclick="toggleCategories()">دسته‌بندی‌های بیشتر <span>⌄</span></button>
+  
 </section>
 
 <section class="section" id="listings">
@@ -411,6 +530,37 @@ let toastTimer;
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3200)}
 function navTo(id,el){document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x===el));if(id==='home')window.scrollTo({top:0,behavior:'smooth'});else if(id==='listings')document.getElementById(id).scrollIntoView({behavior:'smooth'});else if(id==='buy')openBuyModal()}
 document.querySelectorAll('.nav-item').forEach(el=>{if(el.textContent.includes('ثبت آگهی'))el.onclick=openModal});
+
+let currentSlide = 0;
+let slideTimer = null;
+
+function goSlide(index){
+  const slides = document.querySelectorAll('#homeSlider .slide');
+  const dots = document.querySelectorAll('#homeSlider .slider-dot');
+  if(!slides.length) return;
+  currentSlide = (index + slides.length) % slides.length;
+  slides.forEach((s,i)=>s.classList.toggle('active',i===currentSlide));
+  dots.forEach((d,i)=>d.classList.toggle('active',i===currentSlide));
+}
+function changeSlide(step){
+  goSlide(currentSlide + step);
+  restartSlideTimer();
+}
+function restartSlideTimer(){
+  if(slideTimer) clearInterval(slideTimer);
+  slideTimer = setInterval(()=>goSlide(currentSlide+1),4000);
+}
+function toggleCategories(){
+  const box = document.getElementById('categories');
+  const btn = document.getElementById('moreCategories');
+  if(!box || !btn) return;
+  const expanded = box.classList.toggle('expanded');
+  btn.innerHTML = expanded
+    ? 'نمایش کمتر <span>⌄</span>'
+    : 'دسته‌بندی‌های بیشتر <span>⌄</span>';
+}
+restartSlideTimer();
+
 loadListings();
 </script>
 </body>
