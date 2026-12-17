@@ -491,7 +491,7 @@ function requestBuy(id){
  const a=ads.find(x=>String(x.id)===String(id));
  if(!a){toast('آگهی پیدا نشد');return}
  const lines=[
-  '/send',
+  '/buy_request',
   '📨 درخواست جدید کانالینو',
   'نوع درخواست: خرید کانال',
   `عنوان: ${a.title||''}`
