@@ -288,7 +288,7 @@ a{color:inherit;text-decoration:none}
 
 
 <section class="section">
-  <div class="section-head"><div><h2 class="section-title">دسته‌بندی‌ها</h2><div class="section-sub">موضوع موردنظرت رو انتخاب کن</div></div><button class="primary-btn" type="button" onclick="openBuyModal()">درخواست خرید</button></div>
+  <div class="section-head"><div><h2 class="section-title">دسته‌بندی‌ها</h2><div class="section-sub">موضوع موردنظرت رو انتخاب کن</div></div></div>
   <div class="categories" id="categories">
     <button class="cat active" data-cat="همه" onclick="setCategory('همه',this)"><span class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><b>همه</b><small>همه آگهی‌ها</small></button>
     <button class="cat" data-cat="سرگرمی" onclick="setCategory('سرگرمی',this)"><span class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v12H8l-4 3z"/><path d="M8 9h8M8 13h5"/></svg></span><b>سرگرمی</b><small>محتوای عمومی</small></button>
@@ -364,22 +364,6 @@ a{color:inherit;text-decoration:none}
   </div>
 </div>
 
-
-<div class="overlay" id="buyOverlay" onclick="if(event.target===this)closeBuyModal()">
-  <div class="modal">
-    <div class="modal-head"><h3>ثبت درخواست خرید کانال</h3><button class="close" onclick="closeBuyModal()" aria-label="بستن">×</button></div>
-    <form id="buyForm" onsubmit="submitBuy(event)">
-      <div class="form-grid">
-        <div class="field full"><label>موضوع یا نام کانال موردنظر</label><input required name="title" maxlength="120" placeholder="مثلاً کانال آموزشی"></div>
-        <div class="field full"><label>توضیحات و شرایط موردنظر</label><input name="description" maxlength="1200" placeholder="موضوع، تعداد اعضا و شرایط خرید"></div>
-        <div class="field"><label>بودجه (تومان)</label><input name="price" type="number" min="0" placeholder="حداکثر بودجه"></div>
-        <div class="field"><label>راه ارتباطی در ایتا</label><input required name="contact" maxlength="100" placeholder="@username"></div>
-      </div>
-      <p class="form-hint">درخواست برای بررسی مدیر ارسال می‌شود. برای ثبت، برنامک را از داخل ایتا باز کن.</p>
-      <button class="primary-btn submit" type="submit">ارسال درخواست خرید</button>
-    </form>
-  </div>
-</div>
 
 <div class="overlay" id="detailOverlay" onclick="if(event.target===this)closeDetail()">
   <div class="modal" id="detailContent"></div>
@@ -468,8 +452,6 @@ function setQuick(q,el){quick=q;document.querySelectorAll('.filter').forEach(x=>
 function toggleLike(id,el){liked.has(id)?liked.delete(id):liked.add(id);el.classList.toggle('liked',liked.has(id));toast(liked.has(id)?'به علاقه‌مندی‌ها اضافه شد':'از علاقه‌مندی‌ها حذف شد')}
 function openModal(){document.getElementById('adOverlay').classList.add('show')}
 function closeModal(){document.getElementById('adOverlay').classList.remove('show')}
-function openBuyModal(prefill=''){document.getElementById('buyOverlay').classList.add('show');if(prefill)document.querySelector('#buyForm [name="title"]').value='خرید کانال: '+prefill}
-function closeBuyModal(){document.getElementById('buyOverlay').classList.remove('show')}
 let preparedRequestText='';
 function openSendOverlay(text){
  preparedRequestText=text;
@@ -490,26 +472,20 @@ function openKanalinoBot(){
  if(webApp && typeof webApp.openLink==='function') webApp.openLink(url);
  else window.open(url,'_blank');
 }
-function makeRequestText(type,f){
- const lines=['/send','📨 درخواست جدید کانالینو',type==='sell'?'نوع درخواست: فروش کانال':'نوع درخواست: خرید کانال',`عنوان: ${f.title||''}`];
- if(f.category)lines.push(`دسته‌بندی: ${f.category}`);
- if(f.members)lines.push(`تعداد اعضا: ${f.members}`);
- if(f.price)lines.push(`${type==='sell'?'قیمت':'بودجه'}: ${fmt(f.price)} تومان`);
- if(f.handle||f.contact)lines.push(`لینک کانال: ${f.handle||f.contact}`);
- if(f.description)lines.push(`توضیحات: ${f.description}`);
- return lines.join('\n');
+function makeRequestText(f){
+  const lines=['/send','📨 درخواست جدید کانالینو','نوع درخواست: فروش کانال',`عنوان: ${f.title||''}`];
+  if(f.category)lines.push(`دسته‌بندی: ${f.category}`);
+  if(f.members)lines.push(`تعداد اعضا: ${f.members}`);
+  if(f.price)lines.push(`قیمت: ${fmt(f.price)} تومان`);
+  if(f.handle||f.contact)lines.push(`لینک کانال: ${f.handle||f.contact}`);
+  if(f.description)lines.push(`توضیحات: ${f.description}`);
+  return lines.join('\n');
 }
 function submitAd(e){
  e.preventDefault();
  const f=Object.fromEntries(new FormData(e.target).entries());
- const text=makeRequestText('sell',f);
+ const text=makeRequestText(f);
  e.target.reset();closeModal();openSendOverlay(text);
-}
-function submitBuy(e){
- e.preventDefault();
- const f=Object.fromEntries(new FormData(e.target).entries());
- const text=makeRequestText('buy',f);
- e.target.reset();closeBuyModal();openSendOverlay(text);
 }
 function openChannel(link){
  const raw=String(link||'').trim();
@@ -522,13 +498,13 @@ function openChannel(link){
 }
 function showDetail(id){
  const a=ads.find(x=>x.id===id);if(!a)return;
- document.getElementById('detailContent').innerHTML=`<div class="modal-head"><h3>جزئیات آگهی</h3><button class="close" onclick="closeDetail()">×</button></div><div style="display:flex;align-items:center;gap:13px"><div class="cover-logo" style="background:#eef0ff">${icons.channel}</div><div><b>${esc(a.title)}</b><div class="handle">${esc(a.handle)}</div></div></div><div class="detail-price">${fmt(a.price)} <small style="font-size:11px;color:#8994a4">تومان</small></div><div class="detail-info"><div>دسته‌بندی<b>${esc(a.category)}</b></div><div>تعداد اعضا<b>${fmt(a.members)} نفر</b></div><div>وضعیت آگهی<b>تأییدشده</b></div><div>شناسه آگهی<b>#${fmt(a.id)}</b></div></div><p class="form-hint">${esc(a.description||'')}</p><div style="display:flex;gap:9px;margin-top:12px"><button class="primary-btn submit" style="flex:1;margin:0" onclick="closeDetail();openBuyModal('${esc(a.title).replace(/'/g,'&#39;')}')">درخواست خرید این کانال</button><button class="primary-btn submit" style="flex:1;margin:0;background:#168b63" onclick="openChannel('${esc(a.channel_link).replace(/'/g,'&#39;')}')">مشاهده کانال</button></div>`;
+ document.getElementById('detailContent').innerHTML=`<div class="modal-head"><h3>جزئیات آگهی</h3><button class="close" onclick="closeDetail()">×</button></div><div style="display:flex;align-items:center;gap:13px"><div class="cover-logo" style="background:#eef0ff">${icons.channel}</div><div><b>${esc(a.title)}</b><div class="handle">${esc(a.handle)}</div></div></div><div class="detail-price">${fmt(a.price)} <small style="font-size:11px;color:#8994a4">تومان</small></div><div class="detail-info"><div>دسته‌بندی<b>${esc(a.category)}</b></div><div>تعداد اعضا<b>${fmt(a.members)} نفر</b></div><div>وضعیت آگهی<b>تأییدشده</b></div><div>شناسه آگهی<b>#${fmt(a.id)}</b></div></div><p class="form-hint">${esc(a.description||'')}</p><div style="display:flex;gap:9px;margin-top:12px"><button class="primary-btn submit" style="flex:1;margin:0;background:#168b63" onclick="openChannel('${esc(a.channel_link).replace(/'/g,'&#39;')}')">مشاهده کانال</button></div>`;
  document.getElementById('detailOverlay').classList.add('show');
 }
 function closeDetail(){document.getElementById('detailOverlay').classList.remove('show')}
 let toastTimer;
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3200)}
-function navTo(id,el){document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x===el));if(id==='home')window.scrollTo({top:0,behavior:'smooth'});else if(id==='listings')document.getElementById(id).scrollIntoView({behavior:'smooth'});else if(id==='buy')openBuyModal()}
+function navTo(id,el){document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x===el));if(id==='home')window.scrollTo({top:0,behavior:'smooth'});else if(id==='listings')document.getElementById(id).scrollIntoView({behavior:'smooth'});}
 document.querySelectorAll('.nav-item').forEach(el=>{if(el.textContent.includes('ثبت آگهی'))el.onclick=openModal});
 
 let currentSlide = 0;
