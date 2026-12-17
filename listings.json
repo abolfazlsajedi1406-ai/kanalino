@@ -1,26 +1,52 @@
 [
   {
+    "id": 13,
+    "title": "ایطنز",
+    "description": "",
+    "price": "۱۶٬۰۰۰٬۰۰۰ تومان",
+    "contact": "@Eitanz",
+    "category": "سایر",
+    "members": 11903,
+    "channel_link": "@Eitanz"
+  },
+  {
+    "id": 12,
     "title": "کلیپ طنز جوک",
     "description": "",
     "price": "۱۰۰٬۰۰۰ تومان",
-    "contact": "https://eitaa.com/joinchat/842794773Cec238e3913"
+    "contact": "https://eitaa.com/joinchat/842794773Cec238e3913",
+    "category": "سایر",
+    "members": 0,
+    "channel_link": "https://eitaa.com/joinchat/842794773Cec238e3913"
   },
   {
+    "id": 11,
     "title": "ساندیسچی",
     "description": "",
     "price": "۱٬۰۰۰٬۰۰۰ تومان",
-    "contact": "@Sandischi"
+    "contact": "@Sandischi",
+    "category": "سایر",
+    "members": 0,
+    "channel_link": "@Sandischi"
   },
   {
+    "id": 10,
     "title": "کربلایی حسین طاهری",
     "description": "",
     "price": "۶٬۰۰۰٬۰۰۰ تومان",
-    "contact": "https://eitaa.com/joinchat/3766747294Cdddf639dec"
+    "contact": "https://eitaa.com/joinchat/3766747294Cdddf639dec",
+    "category": "سایر",
+    "members": 0,
+    "channel_link": "https://eitaa.com/joinchat/3766747294Cdddf639dec"
   },
   {
+    "id": 9,
     "title": "بچه هیئتی",
     "description": "",
     "price": "۴٬۰۰۰٬۰۰۰ تومان",
-    "contact": "https://eitaa.com/joinchat/705627042C2132ead825"
+    "contact": "https://eitaa.com/joinchat/705627042C2132ead825",
+    "category": "سایر",
+    "members": 0,
+    "channel_link": "https://eitaa.com/joinchat/705627042C2132ead825"
   }
 ]
