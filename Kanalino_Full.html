@@ -209,9 +209,24 @@ a{color:inherit;text-decoration:none}
     <form id="adForm" onsubmit="submitAd(event)">
       <div class="form-grid">
         <div class="field full"><label>نام کانال</label><input required name="title" maxlength="60" placeholder="مثلاً دنیای آموزش"></div>
-        <div class="field"><label>آیدی یا راه ارتباطی</label><input required name="handle" maxlength="100" placeholder="@channel"></div>
-        <div class="field"><label>دسته‌بندی</label><select name="category"><option>سرگرمی</option><option>آموزشی</option><option>خبری</option><option>فروشگاهی</option><option>مذهبی</option><option>سایر</option></select></div>
-        <div class="field"><label>تعداد اعضا</label><input required name="members" type="number" min="0" placeholder="مثلاً 12000"></div>
+        <div class="field"><label>لینک یا آیدی کانال ایتا</label><input required name="handle" maxlength="200" placeholder="@channel یا https://eitaa.com/channel"></div>
+        <div class="field"><label>دسته‌بندی</label><select name="category">
+<option value="سرگرمی">سرگرمی</option>
+<option value="آموزشی">آموزشی</option>
+<option value="خبری">خبری</option>
+<option value="فروشگاهی">فروشگاهی</option>
+<option value="مذهبی">مذهبی</option>
+<option value="ورزشی">ورزشی</option>
+<option value="فناوری و تکنولوژی">فناوری و تکنولوژی</option>
+<option value="هنری و فرهنگی">هنری و فرهنگی</option>
+<option value="بازی و سرگرمی">بازی و سرگرمی</option>
+<option value="موسیقی">موسیقی</option>
+<option value="طنز و میم">طنز و میم</option>
+<option value="استخدام و کاریابی">استخدام و کاریابی</option>
+<option value="خدمات و کسب‌وکار">خدمات و کسب‌وکار</option>
+<option value="سایر">سایر</option>
+</select></div>
+        <p class="form-hint">تعداد اعضای کانال به‌صورت خودکار از ایتا دریافت می‌شود.</p>
         <div class="field"><label>قیمت (تومان)</label><input required name="price" type="number" min="0" placeholder="مثلاً 5000000"></div>
         <div class="field full"><label>توضیحات آگهی</label><input name="description" maxlength="1200" placeholder="توضیحات تکمیلی کانال"></div>
       </div>
@@ -270,13 +285,13 @@ function getInitData(){
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function parseListing(row,index=0){
  const desc=String(row.description||'');
- const cat=(desc.match(/دسته‌بندی:\s*([^\n]+)/)||[])[1]||'سایر';
- const members=Number((desc.match(/تعداد اعضا:\s*([\d,]+)/)||[])[1]?.replace(/,/g,''))||0;
+ const cat=String(row.category||((desc.match(/دسته‌بندی:\s*([^\n]+)/)||[])[1])||'سایر').trim();
+ const members=Number(row.members??row.member_count??((desc.match(/تعداد اعضا:\s*([\d,]+)/)||[])[1]||'').replace(/,/g,''))||0;
  const cleanDesc=desc.replace(/دسته‌بندی:\s*[^\n]*\n?/,'').replace(/تعداد اعضا:\s*[^\n]*\n?/,'').trim();
  const digits=String(row.price??'').replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
  const price=Number(digits.replace(/[^0-9]/g,''))||0;
  const id=Number(row.id)||index+1;
- return {id,title:row.title||'بدون عنوان',handle:row.contact||'',category:cat,members,price,description:cleanDesc,color:(id%6)+1,verified:true};
+ return {id,title:row.title||'بدون عنوان',handle:row.channel_link||row.contact||'',channel_link:row.channel_link||row.contact||'',category:cat,members,price,description:cleanDesc,color:(id%6)+1,verified:true};
 }
 async function loadListings(){
  const grid=document.getElementById('listingGrid');
@@ -352,7 +367,7 @@ function makeRequestText(type,f){
  if(f.category)lines.push(`دسته‌بندی: ${f.category}`);
  if(f.members)lines.push(`تعداد اعضا: ${f.members}`);
  if(f.price)lines.push(`${type==='sell'?'قیمت':'بودجه'}: ${fmt(f.price)} تومان`);
- if(f.handle||f.contact)lines.push(`راه ارتباطی: ${f.handle||f.contact}`);
+ if(f.handle||f.contact)lines.push(`لینک کانال: ${f.handle||f.contact}`);
  if(f.description)lines.push(`توضیحات: ${f.description}`);
  return lines.join('\n');
 }
@@ -368,9 +383,18 @@ function submitBuy(e){
  const text=makeRequestText('buy',f);
  e.target.reset();closeBuyModal();openSendOverlay(text);
 }
+function openChannel(link){
+ const raw=String(link||'').trim();
+ if(!raw){toast('لینک کانال موجود نیست');return}
+ const url=/^https?:\/\//i.test(raw)?raw:'https://eitaa.com/'+raw.replace(/^@/,'');
+ if(!/^https?:\/\/(www\.)?eitaa\.com\//i.test(url)){toast('لینک کانال ایتا معتبر نیست');return}
+ const app=window.Eitaa?.WebApp;
+ if(app&&typeof app.openLink==='function')app.openLink(url);
+ else window.open(url,'_blank');
+}
 function showDetail(id){
  const a=ads.find(x=>x.id===id);if(!a)return;
- document.getElementById('detailContent').innerHTML=`<div class="modal-head"><h3>جزئیات آگهی</h3><button class="close" onclick="closeDetail()">×</button></div><div style="display:flex;align-items:center;gap:13px"><div class="cover-logo" style="background:#eef0ff">${icons.channel}</div><div><b>${esc(a.title)}</b><div class="handle">${esc(a.handle)}</div></div></div><div class="detail-price">${fmt(a.price)} <small style="font-size:11px;color:#8994a4">تومان</small></div><div class="detail-info"><div>دسته‌بندی<b>${esc(a.category)}</b></div><div>تعداد اعضا<b>${fmt(a.members)} نفر</b></div><div>وضعیت آگهی<b>تأییدشده</b></div><div>شناسه آگهی<b>#${fmt(a.id)}</b></div></div><p class="form-hint">${esc(a.description||'')}</p><button class="primary-btn submit" onclick="closeDetail();openBuyModal('${esc(a.title).replace(/'/g,'&#39;')}')">درخواست خرید این کانال</button>`;
+ document.getElementById('detailContent').innerHTML=`<div class="modal-head"><h3>جزئیات آگهی</h3><button class="close" onclick="closeDetail()">×</button></div><div style="display:flex;align-items:center;gap:13px"><div class="cover-logo" style="background:#eef0ff">${icons.channel}</div><div><b>${esc(a.title)}</b><div class="handle">${esc(a.handle)}</div></div></div><div class="detail-price">${fmt(a.price)} <small style="font-size:11px;color:#8994a4">تومان</small></div><div class="detail-info"><div>دسته‌بندی<b>${esc(a.category)}</b></div><div>تعداد اعضا<b>${fmt(a.members)} نفر</b></div><div>وضعیت آگهی<b>تأییدشده</b></div><div>شناسه آگهی<b>#${fmt(a.id)}</b></div></div><p class="form-hint">${esc(a.description||'')}</p><div style="display:flex;gap:9px;margin-top:12px"><button class="primary-btn submit" style="flex:1;margin:0" onclick="closeDetail();openBuyModal('${esc(a.title).replace(/'/g,'&#39;')}')">درخواست خرید این کانال</button><button class="primary-btn submit" style="flex:1;margin:0;background:#168b63" onclick="openChannel('${esc(a.channel_link).replace(/'/g,'&#39;')}')">مشاهده کانال</button></div>`;
  document.getElementById('detailOverlay').classList.add('show');
 }
 function closeDetail(){document.getElementById('detailOverlay').classList.remove('show')}
