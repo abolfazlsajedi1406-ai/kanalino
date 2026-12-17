@@ -487,6 +487,22 @@ function submitAd(e){
  const text=makeRequestText(f);
  e.target.reset();closeModal();openSendOverlay(text);
 }
+function requestBuy(id){
+ const a=ads.find(x=>String(x.id)===String(id));
+ if(!a){toast('آگهی پیدا نشد');return}
+ const lines=[
+  '/send',
+  '📨 درخواست جدید کانالینو',
+  'نوع درخواست: خرید کانال',
+  `عنوان: ${a.title||''}`
+ ];
+ if(a.category)lines.push(`دسته‌بندی: ${a.category}`);
+ if(a.members)lines.push(`تعداد اعضا: ${fmt(a.members)}`);
+ if(a.price)lines.push(`قیمت: ${fmt(a.price)} تومان`);
+ if(a.channel_link)lines.push(`لینک کانال: ${a.channel_link}`);
+ if(a.description)lines.push(`توضیحات: ${a.description}`);
+ openSendOverlay(lines.join('\n'));
+}
 function openChannel(link){
  const raw=String(link||'').trim();
  if(!raw){toast('لینک کانال موجود نیست');return}
@@ -498,7 +514,7 @@ function openChannel(link){
 }
 function showDetail(id){
  const a=ads.find(x=>x.id===id);if(!a)return;
- document.getElementById('detailContent').innerHTML=`<div class="modal-head"><h3>جزئیات آگهی</h3><button class="close" onclick="closeDetail()">×</button></div><div style="display:flex;align-items:center;gap:13px"><div class="cover-logo" style="background:#eef0ff">${icons.channel}</div><div><b>${esc(a.title)}</b><div class="handle">${esc(a.handle)}</div></div></div><div class="detail-price">${fmt(a.price)} <small style="font-size:11px;color:#8994a4">تومان</small></div><div class="detail-info"><div>دسته‌بندی<b>${esc(a.category)}</b></div><div>تعداد اعضا<b>${fmt(a.members)} نفر</b></div><div>وضعیت آگهی<b>تأییدشده</b></div><div>شناسه آگهی<b>#${fmt(a.id)}</b></div></div><p class="form-hint">${esc(a.description||'')}</p><div style="display:flex;gap:9px;margin-top:12px"><button class="primary-btn submit" style="flex:1;margin:0;background:#168b63" onclick="openChannel('${esc(a.channel_link).replace(/'/g,'&#39;')}')">مشاهده کانال</button></div>`;
+ document.getElementById('detailContent').innerHTML=`<div class="modal-head"><h3>جزئیات آگهی</h3><button class="close" onclick="closeDetail()">×</button></div><div style="display:flex;align-items:center;gap:13px"><div class="cover-logo" style="background:#eef0ff">${icons.channel}</div><div><b>${esc(a.title)}</b><div class="handle">${esc(a.handle)}</div></div></div><div class="detail-price">${fmt(a.price)} <small style="font-size:11px;color:#8994a4">تومان</small></div><div class="detail-info"><div>دسته‌بندی<b>${esc(a.category)}</b></div><div>تعداد اعضا<b>${fmt(a.members)} نفر</b></div><div>وضعیت آگهی<b>تأییدشده</b></div><div>شناسه آگهی<b>#${fmt(a.id)}</b></div></div><p class="form-hint">${esc(a.description||'')}</p><div style="display:flex;gap:9px;margin-top:12px"><button class="primary-btn submit" style="flex:1;margin:0;background:#2865c7" onclick="requestBuy('${esc(a.id)}')">درخواست خرید</button><button class="primary-btn submit" style="flex:1;margin:0;background:#168b63" onclick="openChannel('${esc(a.channel_link).replace(/'/g,'&#39;')}')">مشاهده کانال</button></div>`;
  document.getElementById('detailOverlay').classList.add('show');
 }
 function closeDetail(){document.getElementById('detailOverlay').classList.remove('show')}
