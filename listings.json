@@ -1,5 +1,16 @@
 [
   {
+    "id": 51,
+    "title": "اردبیل خبر لری",
+    "description": "کاملا مفته هست ۲۱۷ اعضا داره ۲۰۰ به بالا همه ۳۰۰ هزار تومان هست و بالا",
+    "price": "150000",
+    "contact": "https://eitaa.com/ordbilkhbarleri",
+    "category": "خبری",
+    "members": 217,
+    "channel_link": "https://eitaa.com/ordbilkhbarleri",
+    "status": "approved"
+  },
+  {
     "id": 49,
     "title": "حزین",
     "description": "اعضا کاملا واقعی",
