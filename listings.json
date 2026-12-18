@@ -1,5 +1,16 @@
 [
   {
+    "id": 42,
+    "title": "هیئتی های انقلابی",
+    "description": "",
+    "price": "400000",
+    "contact": "https://eitaa.com/zui765",
+    "category": "مذهبی",
+    "members": 1207,
+    "channel_link": "https://eitaa.com/zui765",
+    "status": "approved"
+  },
+  {
     "id": 41,
     "title": "بدون نام",
     "description": "",
