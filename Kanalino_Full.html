@@ -416,11 +416,11 @@ async function loadListings(){
   ads=data.map((row,index)=>parseListing(row,index));
   renderListings();
  }catch(err){
-  console.error('Kanalino listings:',err);
-  ads=[];
-  grid.innerHTML='<div class="empty">دریافت آگهی‌ها ناموفق بود. لطفاً دوباره تلاش کن.</div>';
-  document.getElementById('resultCount').textContent='خطا در دریافت اطلاعات';
- }
+    console.error('Kanalino listings:',err,err?.stack);
+    ads=[];
+    grid.innerHTML='<div class="empty">خطا: '+String(err?.name||'Error')+' - '+String(err?.message||err)+'</div>';
+    document.getElementById('resultCount').textContent='خطا در دریافت اطلاعات';
+}
 }
 function renderListings(){
  const q=(document.getElementById('searchInput').value||'').trim().toLowerCase();
