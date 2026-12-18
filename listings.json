@@ -1,5 +1,16 @@
 [
   {
+    "id": 49,
+    "title": "حزین",
+    "description": "اعضا کاملا واقعی",
+    "price": "1400000",
+    "contact": "https://eitaa.com/nava_mahzon",
+    "category": "مذهبی",
+    "members": 1505,
+    "channel_link": "https://eitaa.com/nava_mahzon",
+    "status": "approved"
+  },
+  {
     "id": 48,
     "title": "ایتی شهر",
     "description": "تمام اعضا کاملا واقعی و با تبلیغ بالا آمده",
