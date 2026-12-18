@@ -195,6 +195,263 @@ a{color:inherit;text-decoration:none}
  .slider-search .primary-btn{padding:9px 11px}
 }
 
+
+/* ===== YALDA THEME START ===== */
+
+/* پس‌زمینه اصلی بدون تغییر */
+:root {
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --ink: #35151f;
+  --muted: #887680;
+  --line: #eadde1;
+  --navy: #65142d;
+  --navy2: #851b39;
+  --brand: #bd173e;
+  --brand2: #e02e50;
+  --mint: #16866b;
+  --gold: #d99a32;
+  --danger: #c83d50;
+  --shadow: 0 12px 35px rgba(111, 20, 48, .09);
+}
+
+body {
+  background: var(--bg) !important;
+  color: var(--ink);
+}
+
+/* نوار بالایی */
+.topbar {
+  background: rgba(244, 246, 250, .94);
+  border-bottom-color: #eadde1;
+}
+
+.brand-mark {
+  background: linear-gradient(145deg, #e52c50, #8e1234) !important;
+  box-shadow: 0 8px 18px rgba(189, 23, 62, .28);
+}
+
+/* رنگ قرمز یلدایی برای دکمه‌ها */
+.primary-btn,
+.fab {
+  background: linear-gradient(135deg, #e52c50, #a90f36) !important;
+  box-shadow: 0 8px 20px rgba(164, 24, 62, .23);
+}
+
+.primary-btn:hover {
+  background: #95102f !important;
+}
+
+.filter.active {
+  background: #fce8ed;
+  border-color: #edb9c7;
+  color: #a7193e;
+}
+
+.cat.active .cat-ico {
+  background: #fbe5eb;
+  color: #bd173e;
+}
+
+.cat.active,
+.cat:hover {
+  border-color: #e9a9ba;
+}
+
+.section-title {
+  color: #78132f;
+}
+
+.listing,
+.modal,
+.cat,
+.sort select {
+  border-color: #eadde1;
+}
+
+.listing {
+  box-shadow: 0 9px 26px rgba(111, 20, 48, .07);
+}
+
+.listing-tag {
+  background: rgba(105, 17, 43, .9);
+}
+
+.price,
+.detail-price {
+  color: #b5163e;
+}
+
+.details-btn {
+  background: #fbe8ed;
+  color: #a7193e;
+}
+
+.favorite.liked {
+  color: #c6284d;
+}
+
+.verified {
+  color: #16866b;
+}
+
+.bottom-nav {
+  border-color: #eadde1;
+  box-shadow: 0 -7px 25px rgba(111, 20, 48, .07);
+}
+
+.nav-item.active {
+  color: #bd173e;
+}
+
+.slider-arrow {
+  background: rgba(145, 15, 49, .85);
+  border-color: rgba(255,255,255,.55);
+}
+
+/* اسلایدر یلدایی */
+.slide-one {
+  background: linear-gradient(115deg, #74132f, #c51d45) !important;
+}
+
+.slide-two {
+  background: linear-gradient(115deg, #74132f, #a91c3e) !important;
+}
+
+.slide-three {
+  background: linear-gradient(115deg, #571329, #a91d43) !important;
+}
+
+.slide-label {
+  background: rgba(255,255,255,.16);
+  border-color: rgba(255,255,255,.28);
+}
+
+.slide-action {
+  background: #fff7f2 !important;
+  color: #951331 !important;
+}
+
+.slider-dot.active {
+  background: #fff;
+}
+
+/* جزئیات فرم */
+.field input:focus,
+.field select:focus,
+.search-field:focus-within {
+  border-color: #c43a59;
+  box-shadow: 0 0 0 3px rgba(196, 58, 89, .10);
+}
+
+.form-hint {
+  color: #887680;
+}
+
+.toast {
+  background: #65142d;
+}
+
+/* آماده‌سازی محل تزئینات شفاف؛ بدون پوشاندن محتوا */
+.home-slider {
+  isolation: isolate;
+}
+
+.slides {
+  position: relative;
+}
+
+@media (max-width: 700px) {
+  .topbar {
+    background: rgba(244, 246, 250, .97);
+  }
+}
+
+
+
+/* ===== YALDA DECOR START ===== */
+
+/* هندوانه در اسلایدر باقی می‌ماند */
+.home-slider {
+    position: relative;
+    isolation: isolate;
+}
+
+.home-slider::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    background-image: url("https://cdn.imgurl.ir/uploads/g560058_.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    filter: drop-shadow(0 5px 8px rgba(80, 5, 25, .16));
+    bottom: 42px;
+    left: -10px;
+    width: 92px;
+    height: 92px;
+}
+
+/* انار متصل به دکمه ثبت آگهی */
+.fab {
+    overflow: visible !important;
+}
+
+.fab-pomegranate {
+    position: absolute;
+    width: 68px;
+    height: 68px;
+    object-fit: contain;
+    left: 50%;
+    bottom: calc(100% - 5px);
+    transform: translateX(-50%);
+    pointer-events: none;
+    filter: drop-shadow(0 4px 7px rgba(80, 5, 25, .2));
+}
+
+/* دیوان حافظ در انتهای محتوای صفحه */
+.yalda-book-bottom {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 18px 0 105px;
+    pointer-events: none;
+}
+
+.yalda-book-bottom img {
+    display: block;
+    width: 100px;
+    height: 112px;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 9px rgba(40, 10, 20, .18));
+}
+
+/* تنظیم اندازه تزئینات در موبایل */
+@media (max-width: 700px) {
+    .home-slider::after {
+        width: 62px;
+        height: 62px;
+        bottom: 42px;
+        left: -7px;
+    }
+
+    .fab-pomegranate {
+        width: 62px;
+        height: 62px;
+    }
+
+    .yalda-book-bottom img {
+        width: 86px;
+        height: 100px;
+    }
+}
+
+/* ===== YALDA DECOR END ===== */
+
+/* ===== YALDA THEME END ===== */
+
 </style>
 </head>
 <body>
@@ -269,13 +526,13 @@ a{color:inherit;text-decoration:none}
     </article>
   </div>
   <div class="slider-controls">
-    <button type="button" class="slider-arrow" onclick="changeSlide(-1)" aria-label="اسلاید قبلی">‹</button>
+    
     <div class="slider-dots">
       <button class="slider-dot active" onclick="goSlide(0)" aria-label="اسلاید ۱"></button>
       <button class="slider-dot" onclick="goSlide(1)" aria-label="اسلاید ۲"></button>
       <button class="slider-dot" onclick="goSlide(2)" aria-label="اسلاید ۳"></button>
     </div>
-    <button type="button" class="slider-arrow" onclick="changeSlide(1)" aria-label="اسلاید بعدی">›</button>
+    
   </div>
   <div class="slider-search">
     <div class="search-field">
@@ -321,9 +578,12 @@ a{color:inherit;text-decoration:none}
   <div style="height:14px"></div>
   <div class="listings" id="listingGrid"></div>
 </section>
+<div class="yalda-book-bottom" aria-hidden="true">
+    <img src="https://cdn.imgurl.ir/uploads/n05224_.png" alt="">
+</div>
 </div>
 
-<button class="fab" onclick="openModal()" aria-label="ثبت آگهی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+<button class="fab" onclick="openModal()" aria-label="ثبت آگهی"><img class="fab-pomegranate" src="https://cdn.imgurl.ir/uploads/s818818_.png" alt="" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 
 <nav class="bottom-nav">
   <button class="nav-item active" onclick="navTo('home',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>خانه</button>
