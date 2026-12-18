@@ -355,7 +355,7 @@ a{color:inherit;text-decoration:none}
 <option value="سایر">سایر</option>
 </select></div>
         <p class="form-hint">تعداد اعضای کانال به‌صورت خودکار از ایتا دریافت می‌شود.</p>
-        <div class="field"><label>قیمت (تومان)</label><input required name="price" type="number" min="0" placeholder="مثلاً 5000000"></div>
+        <div class="field"><label>قیمت (تومان)</label><input required name="price" type="number" min="100000" placeholder="حداقل 100000 تومان"></div>
         <div class="field full"><label>توضیحات آگهی</label><input name="description" maxlength="1200" placeholder="توضیحات تکمیلی کانال"></div>
       </div>
       <p class="form-hint">آگهی پس از بررسی مدیر منتشر می‌شود. برای ثبت درخواست باید برنامک را از داخل ایتا باز کرده باشی.</p>
@@ -484,6 +484,11 @@ function makeRequestText(f){
 function submitAd(e){
  e.preventDefault();
  const f=Object.fromEntries(new FormData(e.target).entries());
+ const price=Number(f.price);
+ if(!Number.isFinite(price)||price<100000){
+  toast('حداقل قیمت ثبت آگهی ۱۰۰٬۰۰۰ تومان است');
+  return;
+ }
  const text=makeRequestText(f);
  e.target.reset();closeModal();openSendOverlay(text);
 }
