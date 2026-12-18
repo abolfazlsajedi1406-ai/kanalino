@@ -7,7 +7,8 @@
     "contact": "https://eitaa.com/MohamadReza_Fotouhi",
     "category": "مذهبی",
     "members": 5078,
-    "channel_link": "https://eitaa.com/MohamadReza_Fotouhi"
+    "channel_link": "https://eitaa.com/MohamadReza_Fotouhi",
+    "status": "approved"
   },
   {
     "id": 32,
@@ -17,7 +18,8 @@
     "contact": "@wwwwwwwoiyte",
     "category": "سایر",
     "members": 484,
-    "channel_link": "@wwwwwwwoiyte"
+    "channel_link": "@wwwwwwwoiyte",
+    "status": "approved"
   },
   {
     "id": 31,
@@ -27,7 +29,8 @@
     "contact": "@Esticker_Heyati",
     "category": "مذهبی",
     "members": 132,
-    "channel_link": "@Esticker_Heyati"
+    "channel_link": "@Esticker_Heyati",
+    "status": "approved"
   },
   {
     "id": 29,
@@ -37,7 +40,8 @@
     "contact": "https://eitaa.com/morteza_yebor",
     "category": "مذهبی",
     "members": 6988,
-    "channel_link": "https://eitaa.com/morteza_yebor"
+    "channel_link": "https://eitaa.com/morteza_yebor",
+    "status": "approved"
   },
   {
     "id": 28,
@@ -47,7 +51,8 @@
     "contact": "https://eitaa.com/GORDAN_313_iran",
     "category": "مذهبی",
     "members": 594,
-    "channel_link": "https://eitaa.com/GORDAN_313_iran"
+    "channel_link": "https://eitaa.com/GORDAN_313_iran",
+    "status": "approved"
   },
   {
     "id": 27,
@@ -57,7 +62,8 @@
     "contact": "@patogh_shie",
     "category": "مذهبی",
     "members": 1931,
-    "channel_link": "@patogh_shie"
+    "channel_link": "@patogh_shie",
+    "status": "approved"
   },
   {
     "id": 20,
@@ -67,7 +73,8 @@
     "contact": "@Khande_JokTanz",
     "category": "طنز و میم",
     "members": 191,
-    "channel_link": "@Khande_JokTanz"
+    "channel_link": "@Khande_JokTanz",
+    "status": "sold"
   },
   {
     "id": 19,
@@ -77,7 +84,8 @@
     "contact": "https://eitaa.com/Madahi110_IR",
     "category": "مذهبی",
     "members": 2091,
-    "channel_link": "https://eitaa.com/Madahi110_IR"
+    "channel_link": "https://eitaa.com/Madahi110_IR",
+    "status": "approved"
   },
   {
     "id": 17,
@@ -87,7 +95,8 @@
     "contact": "@SHAH_ZADEH_3_3_3",
     "category": "مذهبی",
     "members": 7302,
-    "channel_link": "@SHAH_ZADEH_3_3_3"
+    "channel_link": "@SHAH_ZADEH_3_3_3",
+    "status": "approved"
   },
   {
     "id": 13,
@@ -97,6 +106,7 @@
     "contact": "@Eitanz",
     "category": "سایر",
     "members": 11903,
-    "channel_link": "@Eitanz"
+    "channel_link": "@Eitanz",
+    "status": "approved"
   }
 ]
