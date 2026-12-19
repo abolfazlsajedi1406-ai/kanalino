@@ -452,6 +452,122 @@ body {
 
 /* ===== YALDA THEME END ===== */
 
+
+/* ===== YALDA DISCOUNT CAMPAIGN START ===== */
+.yalda-promo {
+  position: relative;
+  overflow: hidden;
+  margin: 22px 0 8px;
+  padding: 23px 20px;
+  border-radius: 22px;
+  color: #fff;
+  background: linear-gradient(120deg,#75102d 0%,#bd173e 55%,#e02e50 100%);
+  box-shadow: 0 12px 28px rgba(145,15,48,.20);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.yalda-promo::before {
+  content: "✦";
+  position: absolute;
+  left: 18%;
+  top: 8px;
+  color: rgba(255,255,255,.16);
+  font-size: 55px;
+  transform: rotate(15deg);
+}
+.yalda-promo-content {position:relative;z-index:1}
+.yalda-promo h2 {
+  margin: 0 0 8px;
+  font-size: 23px;
+  font-weight: 900;
+  color: #fff;
+}
+.yalda-promo p {
+  margin: 0;
+  color: #ffe8ed;
+  font-size: 13px;
+  line-height: 1.9;
+}
+.yalda-promo-mark {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 5px 8px rgba(50,0,10,.22));
+}
+.yalda-ad-badge {
+  min-height: 29px;
+  padding: 5px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: #fff;
+  background: linear-gradient(100deg,#8e102e,#d51d49);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: -.2px;
+}
+.yalda-ad-badge img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+.yalda-card-prices {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+.yalda-old-price {
+  color: #9b8990;
+  text-decoration: line-through;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.yalda-old-price small {font-size: 9px}
+.yalda-card-prices .price {
+  color: #c41643;
+  font-size: 16px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.yalda-card-prices .price small {
+  color: #a56d7c;
+  font-size: 10px;
+}
+.yalda-detail-prices {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  margin: 15px 0;
+}
+.yalda-detail-prices .detail-price {
+  color: #bd173e;
+  font-size: 23px;
+  font-weight: 900;
+  margin: 0;
+}
+.yalda-detail-prices .detail-price small {
+  font-size: 11px;
+  color: #8994a4;
+}
+@media(max-width:700px) {
+  .yalda-promo {padding:18px 15px;margin-top:17px}
+  .yalda-promo h2 {font-size:20px}
+  .yalda-promo p {font-size:11px}
+  .yalda-promo-mark {width:62px;height:62px}
+  .yalda-card-prices .price {font-size:13px}
+  .yalda-old-price {font-size:10px}
+}
+/* ===== YALDA DISCOUNT CAMPAIGN END ===== */
+
 </style>
 </head>
 <body>
@@ -543,6 +659,16 @@ body {
   </div>
 </section>
 
+
+<section class="yalda-promo" aria-label="تخفیف یلدا">
+  <div class="yalda-promo-content">
+    <h2>تخفیف یلدا</h2>
+    <p>ویژه خرید کانال های زیر ۲۵۰,۰۰۰ تومن</p>
+  </div>
+  <img class="yalda-promo-mark"
+       src="https://cdn.imgurl.ir/uploads/s818818_.png"
+       alt="انار یلدا">
+</section>
 
 <section class="section">
   <div class="section-head"><div><h2 class="section-title">دسته‌بندی‌ها</h2><div class="section-sub">موضوع موردنظرت رو انتخاب کن</div></div></div>
@@ -682,6 +808,30 @@ async function loadListings(){
     document.getElementById('resultCount').textContent='خطا در دریافت اطلاعات';
 }
 }
+
+// ===== YALDA DISCOUNT LOGIC =====
+function isYaldaDiscountEligible(price) {
+  const value = Number(price);
+  return Number.isFinite(value) && value > 0 && value <= 250000;
+}
+function yaldaDiscountPrice(price) {
+  return Math.round(Number(price) * 0.8);
+}
+function yaldaPriceMarkup(price, detail=false) {
+  if (!isYaldaDiscountEligible(price)) {
+    if (detail) {
+      return `<div class="detail-price">${fmt(price)} <small style="font-size:11px;color:#8994a4">تومان</small></div>`;
+    }
+    return `<div class="price">${fmt(price)} <small>تومان</small></div>`;
+  }
+  const oldPrice = `<span class="yalda-old-price">${fmt(price)} <small>تومان</small></span>`;
+  const newPrice = `<strong class="${detail ? 'detail-price' : 'price'}">${fmt(yaldaDiscountPrice(price))} <small>تومان</small></strong>`;
+  return detail
+    ? `<div class="yalda-detail-prices">${oldPrice}${newPrice}</div>`
+    : `<div class="yalda-card-prices">${oldPrice}${newPrice}</div>`;
+}
+// ===== END YALDA DISCOUNT LOGIC =====
+
 function renderListings(){
  const q=(document.getElementById('searchInput').value||'').trim().toLowerCase();
  let rows=ads.filter(a=>(category==='همه'||a.category===category)&&(!q||(a.title+' '+a.handle+' '+a.category+' '+a.description).toLowerCase().includes(q)));
@@ -695,6 +845,7 @@ function renderListings(){
  const grid=document.getElementById('listingGrid');
  if(!rows.length){grid.innerHTML='<div class="empty">فعلاً آگهی تأییدشده‌ای وجود ندارد.</div>';return}
  grid.innerHTML=rows.map((a,i)=>`<article class="listing" style="animation-delay:${i*.055}s">
+  ${isYaldaDiscountEligible(a.price)?'<div class="yalda-ad-badge"><img src="https://cdn.imgurl.ir/uploads/s818818_.png" alt="">تخفیف یلدا</div>':''}
   <div class="listing-cover cover-${a.color||1}">
    <span class="listing-tag">${esc(a.category)}</span>${a.status==='sold'?'<span class="listing-tag" style="background:#ffe5e5;color:#b42318;margin-right:5px">فروخته شد</span>':''}
    <button class="favorite ${liked.has(a.id)?'liked':''}" onclick="toggleLike(${Number(a.id)},this)" aria-label="علاقه‌مندی">${icons.heart}</button>
@@ -704,7 +855,7 @@ function renderListings(){
    <h3 class="listing-title">${esc(a.title)}</h3><div class="handle">${esc(a.handle)}</div>
    ${a.verified?`<div class="verified">${icons.check} تأییدشده توسط مدیر</div>`:''}
    <div class="listing-stats"><span>${icons.users}${fmt(a.members)} عضو</span><span>${icons.channel}${esc(a.category)}</span></div>
-   <div class="listing-bottom"><div class="price">${fmt(a.price)} <small>تومان</small></div><button class="details-btn" onclick="showDetail(${Number(a.id)})">جزئیات آگهی</button></div>
+   <div class="listing-bottom">${yaldaPriceMarkup(a.price)}<button class="details-btn" onclick="showDetail(${Number(a.id)})">جزئیات آگهی</button></div>
   </div></article>`).join('');
 }
 function setCategory(c,el){category=c;document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('active',x===el));renderListings()}
@@ -765,7 +916,14 @@ function requestBuy(id){
  ];
  if(a.category)lines.push(`دسته‌بندی: ${a.category}`);
  if(a.members)lines.push(`تعداد اعضا: ${fmt(a.members)}`);
- if(a.price)lines.push(`قیمت: ${fmt(a.price)} تومان`);
+ if(a.price) {
+    if(isYaldaDiscountEligible(a.price)) {
+      lines.push(`قیمت اصلی: ${fmt(a.price)} تومان`);
+      lines.push(`قیمت با تخفیف یلدا: ${fmt(yaldaDiscountPrice(a.price))} تومان`);
+    } else {
+      lines.push(`قیمت: ${fmt(a.price)} تومان`);
+    }
+  }
  if(a.channel_link)lines.push(`لینک کانال: ${a.channel_link}`);
  if(a.description)lines.push(`توضیحات: ${a.description}`);
  openSendOverlay(lines.join('\n'));
@@ -781,7 +939,7 @@ function openChannel(link){
 }
 function showDetail(id){
  const a=ads.find(x=>x.id===id);if(!a)return;
- document.getElementById('detailContent').innerHTML=`<div class="modal-head"><h3>جزئیات آگهی</h3><button class="close" onclick="closeDetail()">×</button></div><div style="display:flex;align-items:center;gap:13px"><div class="cover-logo" style="background:#eef0ff">${icons.channel}</div><div><b>${esc(a.title)}</b><div class="handle">${esc(a.handle)}</div></div></div><div class="detail-price">${fmt(a.price)} <small style="font-size:11px;color:#8994a4">تومان</small></div><div class="detail-info"><div>دسته‌بندی<b>${esc(a.category)}</b></div><div>تعداد اعضا<b>${fmt(a.members)} نفر</b></div><div>وضعیت آگهی<b>${a.status==='sold'?'فروخته شد':'تأییدشده'}</b></div><div>شناسه آگهی<b>#${fmt(a.id)}</b></div></div><p class="form-hint">${esc(a.description||'')}</p><div style="display:flex;gap:9px;margin-top:12px">${a.status==='sold'?'<div style="flex:1;text-align:center;padding:12px;background:#fff0f0;color:#b42318;border-radius:12px;font-weight:700">این کانال فروخته شده است</div>':`<button class="primary-btn submit" style="flex:1;margin:0;background:#2865c7" onclick="requestBuy('${esc(a.id)}')">درخواست خرید</button>`}<button class="primary-btn submit" style="flex:1;margin:0;background:#168b63" onclick="openChannel('${esc(a.channel_link).replace(/'/g,'&#39;')}')">مشاهده کانال</button></div>`;
+ document.getElementById('detailContent').innerHTML=`<div class="modal-head"><h3>جزئیات آگهی</h3><button class="close" onclick="closeDetail()">×</button></div><div style="display:flex;align-items:center;gap:13px"><div class="cover-logo" style="background:#eef0ff">${icons.channel}</div><div><b>${esc(a.title)}</b><div class="handle">${esc(a.handle)}</div></div></div>${yaldaPriceMarkup(a.price,true)}<div class="detail-info"><div>دسته‌بندی<b>${esc(a.category)}</b></div><div>تعداد اعضا<b>${fmt(a.members)} نفر</b></div><div>وضعیت آگهی<b>${a.status==='sold'?'فروخته شد':'تأییدشده'}</b></div><div>شناسه آگهی<b>#${fmt(a.id)}</b></div></div><p class="form-hint">${esc(a.description||'')}</p><div style="display:flex;gap:9px;margin-top:12px">${a.status==='sold'?'<div style="flex:1;text-align:center;padding:12px;background:#fff0f0;color:#b42318;border-radius:12px;font-weight:700">این کانال فروخته شده است</div>':`<button class="primary-btn submit" style="flex:1;margin:0;background:#2865c7" onclick="requestBuy('${esc(a.id)}')">درخواست خرید</button>`}<button class="primary-btn submit" style="flex:1;margin:0;background:#168b63" onclick="openChannel('${esc(a.channel_link).replace(/'/g,'&#39;')}')">مشاهده کانال</button></div>`;
  document.getElementById('detailOverlay').classList.add('show');
 }
 function closeDetail(){document.getElementById('detailOverlay').classList.remove('show')}
